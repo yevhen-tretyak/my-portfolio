@@ -1,0 +1,178 @@
+:root{
+  --bg: #F5F6F2;
+  --ink: #16191C;
+  --muted: #6A716B;
+  --line: #D9DCD4;
+  --accent: #2F6F4F;   /* forest green — growth, metrics */
+  --accent-2: #C9962E; /* mustard — highlight / annotation */
+  --card-bg: #FFFFFF;
+  --radius: 4px;
+  --display: 'Fraunces', serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none;}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease;
+}
+.nav.scrolled{border-bottom-color:var(--line);}
+.nav-in{
+  max-width:920px;margin:0 auto;padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-family:var(--display);font-weight:600;font-size:18px;}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);}
+.nav-links a.active{color:var(--ink);}
+.nav-links a:hover{color:var(--accent);}
+
+/* HERO */
+.hero{padding:72px 0 48px;}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  color:var(--accent);margin-bottom:18px;
+}
+.hero h1{
+  font-family:var(--display);
+  font-weight:500;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.08;
+  margin:0 0 20px;
+  max-width:14ch;
+}
+.hero .lede{
+  font-size:18px;color:var(--muted);max-width:52ch;margin:0;
+}
+
+/* SPEC TAG — signature element: annotation-style label, like a redline spec */
+.spec-tag{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.03em;
+  color:var(--accent-2);
+  border:1px dashed var(--accent-2);
+  padding:2px 8px;
+  border-radius:2px;
+  margin-bottom:12px;
+}
+
+/* PLACEHOLDER IMAGES */
+.ph{
+  background:
+    repeating-linear-gradient(135deg, #ECEEE9, #ECEEE9 8px, #E3E6DE 8px, #E3E6DE 16px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-family:var(--mono);font-size:12px;
+  position:relative;
+}
+.ph::after{content:attr(data-ph);}
+
+/* FEATURED CASE */
+.featured{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--card-bg);
+  overflow:hidden;
+  margin-bottom:28px;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.featured:hover{border-color:var(--accent);transform:translateY(-2px);}
+.featured .shot{aspect-ratio:4/3;}
+.featured-body{padding:28px;}
+.featured h2{
+  font-family:var(--display);font-weight:500;font-size:26px;margin:0 0 8px;
+}
+.tag{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.hook{font-size:15px;color:#3A3F3A;max-width:60ch;margin:0 0 20px;}
+
+/* METRICS — measurement-style leader lines, ties to "spec sheet" signature */
+.metrics{display:flex;gap:32px;flex-wrap:wrap;}
+.metric{position:relative;padding-top:14px;}
+.metric .leader{
+  position:absolute;top:0;left:0;width:100%;height:1px;
+  background-image:linear-gradient(to right, var(--line) 50%, transparent 0%);
+  background-size:6px 1px;background-repeat:repeat-x;
+}
+.metric .n{font-family:var(--mono);font-size:22px;color:var(--accent);}
+.metric .l{font-size:13px;color:var(--muted);}
+
+/* CASE GRID */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+.case-card{
+  display:block;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card-bg);padding:0 0 20px;overflow:hidden;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.case-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.case-card .shot{aspect-ratio:16/10;border-radius:0;border:none;border-bottom:1px solid var(--line);}
+.case-card h3{font-family:var(--display);font-weight:500;font-size:19px;margin:16px 20px 6px;}
+.case-card .tag{margin:0 20px 10px;}
+.case-card .hook{margin:0 20px;font-size:14px;}
+.case-card .spec-tag{margin:16px 20px 0;}
+
+/* TESTIMONIAL */
+.testimonial{
+  padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:40px;
+}
+.testimonial .mark{font-family:var(--display);font-size:48px;color:var(--accent-2);line-height:.5;}
+.testimonial p{font-family:var(--display);font-size:20px;font-weight:400;max-width:54ch;margin:8px 0 14px;}
+.testimonial .by{font-size:13px;color:var(--muted);font-family:var(--mono);}
+
+/* MORE / ABOUT LINKS */
+.more{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:60px;}
+.more a{display:block;border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .2s ease;}
+.more a:hover{border-color:var(--accent);}
+.more .k{font-family:var(--mono);font-size:11px;color:var(--accent-2);margin-bottom:10px;}
+.more .t{font-family:var(--display);font-size:18px;margin-bottom:8px;}
+.more p{font-size:14px;color:var(--muted);margin:0;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);}
+.foot{max-width:920px;margin:0 auto;padding:56px 24px 64px;text-align:left;}
+.foot h3{font-family:var(--display);font-weight:500;font-size:26px;margin:0 0 8px;}
+.foot .sub{color:var(--muted);margin:0 0 20px;}
+.foot-meta{display:flex;gap:20px;}
+.foot-link{
+  font-family:var(--mono);font-size:13px;
+  border:1px solid var(--line);padding:8px 14px;border-radius:2px;
+}
+.foot-link:hover{border-color:var(--accent);color:var(--accent);}
+
+/* RESPONSIVE */
+@media (max-width:680px){
+  .case-grid,.more{grid-template-columns:1fr;}
+  .nav-links{gap:16px;font-size:13px;}
+}
+
+/* MOTION (scroll reveal, respects reduced-motion) */
+.js-anim .hero h1, .js-anim .hero .lede, .js-anim .featured,
+.js-anim .case-card, .js-anim .testimonial, .js-anim .more > a{
+  opacity:0;transform:translateY(10px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.js-anim .revealed{opacity:1;transform:none;}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
